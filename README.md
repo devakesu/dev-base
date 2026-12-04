@@ -37,12 +37,14 @@ mcr.microsoft.com/devcontainers/base:ubuntu-24.04@sha256:...
 | **`dev-flutter-base`** | `linux/amd64` | `ghcr.io/devakesu/dev-flutter-base:24.04` |
 
 > 🔒 **Pinning by immutable digest:** Downstream projects should always pin `FROM ...@sha256:<DIGEST>` rather than a mutable tag. Retrieve the latest signed digest at any time with:
+>
 > ```bash
 > docker buildx imagetools inspect ghcr.io/devakesu/dev-base:24.04 --format '{{.Manifest.Digest}}'
 > docker buildx imagetools inspect ghcr.io/devakesu/dev-flutter-base:24.04 --format '{{.Manifest.Digest}}'
 > ```
+>
 > 🤖 Dependabot (`package-ecosystem: "docker"`) automatically opens PRs to bump `@sha256:...` digests in downstream repositories.
-
+>
 > 💡 **Why `dev-flutter-base` targets `linux/amd64`:** Google's official Android SDK `build-tools`/`platform-tools` (`aapt2`, `adb`) and Flutter Linux stable release bundles ship `x86_64` binaries. On Apple Silicon Macs, Docker Desktop / OrbStack runs `linux/amd64` cleanly via Rosetta 2, while `dev-base` runs natively on both `amd64` and `arm64`.
 
 ---
@@ -52,11 +54,13 @@ mcr.microsoft.com/devcontainers/base:ubuntu-24.04@sha256:...
 Every upstream base image, APT GPG key, tarball, CLI binary, and GitHub Action is strictly verified by SHA-256 checksum or full commit SHA:
 
 ### 🧱 `dev-base:24.04`
+
 - **OS & Runtimes:** Ubuntu `24.04` (`noble`), `Node.js 26` + `npm 12.2.2`, `Python 3.12`, `uv 0.13.12`
 - **CLIs & Tools:** `gh`, `glab 1.135.0`, `supabase 3.5.0`, `infisical 0.45.17`, `firebase-tools 15.36.0`, `sentry-cli 3.8.2`, `docker-ce-cli`, `docker-buildx-plugin`, `docker-compose-plugin`, `docker-mcp v0.44.3`, `ripgrep`, `fd-find`, `shellcheck`, `direnv`, `jq`, `postgresql-client`, `redis-tools`, `socat`
 - **MCP & IDE Helpers:** `github-mcp-server v2.3.0`, `redis-mcp-server 0.5.1`, `ui-ux-pro-max-cli 2.15.0`, `/usr/local/bin/dev-init-common.sh`, `/usr/local/bin/github-mcp-server`
 
 ### 📱 `dev-flutter-base:24.04`
+
 - Everything in `dev-base:24.04`
 - **Java & Browser:** `openjdk-21-jdk-headless`, `google-chrome-stable` (`--no-sandbox` wrapper for containers)
 - **Android SDK (`/opt/android-sdk`):** `commandlinetools` (`16111833`), `platform-tools`, `platforms;android-34/35/36`, `build-tools;28.0.3,34.0.0,35.0.0,36.0.0,36.1.0`
@@ -94,6 +98,7 @@ CMD ["sleep", "infinity"]
 | `/home/vscode/.config` (`gh`, `glab`, `supabase`, `infisical`) | Container-local (never shared) | Strictly isolates credentials and active auth sessions per project |
 
 ### 3. 💻 Platform Notes
+
 - **🪟 Windows:** Open repositories via **WSL2 + VS Code Remote - WSL**, then run **Dev Containers: Reopen in Container**.
 - **🐧 Linux / 🍎 macOS:** Clone any project repository directly and run **Dev Containers: Reopen in Container** (avoid Linux-only `/tmp/.X11-unix` bind-mounts in `devcontainer.json` so macOS containers start cleanly).
 
@@ -136,8 +141,9 @@ This project is licensed under the **[GNU General Public License v3.0](LICENSE)*
 
 ## 👨‍💻 Maintainer
 
-**Devanarayanan**
-- 🌐 Website: [devakesu.com](https://devakesu.com)
+Devanarayanan
+
+- 🌐 Website: [devakesu.com](https://www.devakesu.com)
 - 📧 Email: [fusion@devakesu.com](mailto:fusion@devakesu.com)
 - 🐙 GitHub: [@devakesu](https://github.com/devakesu)
 - 🦊 GitLab: [@devakesu](https://gitlab.com/devakesu)
