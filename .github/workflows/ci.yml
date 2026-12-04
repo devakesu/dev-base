@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-scan:
+    name: Lint Scripts, Dockerfiles & Security Config
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@58077d3c7e43986b6b15fba718e8ea69e387dfcc
+        with:
+          egress-policy: audit
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Validate Shell Scripts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends shellcheck
+          bash -n ensure-bases.sh scripts/*.sh
+          shellcheck -S warning ensure-bases.sh scripts/*.sh
+
+      - name: Validate Dockerfiles Syntax & Lint Checks
+        run: |
+          set -euo pipefail
+          docker buildx build --check -f base/Dockerfile .
+          docker buildx build --check --build-arg BASE_IMAGE=ghcr.io/devakesu/dev-base:24.04 -f flutter/Dockerfile .
+
+      - name: Run Trivy Misconfiguration Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          scan-type: "config"
+          scan-ref: "."
+          format: "sarif"
+          output: "trivy-config.sarif"
+          severity: "HIGH,CRITICAL"
+
+      - name: Upload Trivy SARIF
+        if: always() && github.event_name != 'pull_request'
+        uses: github/codeql-action/upload-sarif@52cf1852265d99e9bea071b03366fc777a602909
+        with:
+          sarif_file: trivy-config.sarif

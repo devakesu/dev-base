@@ -1,0 +1,19 @@
+name: Feature / Toolchain Request
+description: Request a toolchain update or new base utility
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Requested Change
+      description: Describe the tool/SDK, target image (`dev-base` vs `dev-flutter-base`), and why it belongs in the shared base.
+    validations:
+      required: true
+  - type: checkboxes
+    id: pinning
+    attributes:
+      label: Reproducibility
+      options:
+        - label: Tool supports strict SHA-256 / version pinning
+          required: true

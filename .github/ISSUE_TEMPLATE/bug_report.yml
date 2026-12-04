@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug or broken tool in dev-base or dev-flutter-base
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: image
+    attributes:
+      label: Affected Image
+      options:
+        - dev-base:24.04
+        - dev-flutter-base:24.04
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Host OS & Architecture
+      options:
+        - Windows (WSL2 x86_64)
+        - Linux (amd64)
+        - Linux (arm64)
+        - macOS (Apple Silicon arm64)
+        - macOS (Intel amd64)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Error Logs
+      description: Include exact error output and container build/runtime logs.
+    validations:
+      required: true
